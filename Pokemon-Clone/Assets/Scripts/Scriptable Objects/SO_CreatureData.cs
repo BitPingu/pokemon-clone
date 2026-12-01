@@ -10,49 +10,49 @@ public class SO_CreatureData : ScriptableObject
     //Parent Creature is the base version of that creature without any modifications, it's pure form.
     //If this creature derives from a creature, that creature is the parent.
     //Ex. Pikachu is a parentCreature and this Pikachu has modified values
-    public SO_CreatureData parentCreature;
+    [SerializeField] public SO_CreatureData parentCreature = null;
 
-    [Header("General Creature Information")]
-    public string creatureName = "Creature";
-    [TextArea] public string creatureDescrition = "Creature Description";
-    public List<EElementalType> elementalType;
+    //[Header("General Creature Information")]
+    [SerializeField] public string creatureName = "Creature";
+    [TextArea] public string creatureDescription = "Creature Description";
+    [SerializeField] public List<EElementalType> elementalType;
     //public Ability ability;
-    public Sprite frontSprite;
-    public Sprite backSprite;
+    [SerializeField] public Sprite frontSprite;
+    [SerializeField] public Sprite backSprite;
     //public List<Moves> availableMoves;
 
-    [Header("Creature Stats")]
+    //[Header("Creature Stats")]
     [Range(0f,100f)]
-    public int baseHealth = 50;
+    [SerializeField] public int baseHealth = 50;
 
     [Range(0f, 100f)]
-    public int baseStrength = 50;
+    [SerializeField] public int baseStrength = 50;
 
     [Range(0f, 100f)]
-    public int baseSpeed = 50;
+    [SerializeField] public int baseSpeed = 50;
 
     [Range(0f, 100f)]
-    public int baseDefense = 50;
+    [SerializeField] public int baseDefense = 50;
 
-    [Header("Current Creature Properties")]
+    //[Header("Current Creature Properties")]
     //If we want to add a multiplier to the creature stats. Manually buffing them
-    public int maxHealthMultiplier = 1;
-    public int maxStrengthMultiplier = 1;
-    public int maxSpeedMultiplier = 1;
-    public int maxDefenseMultiplier = 1;
+    [SerializeField] public int maxHealthMultiplier = 1;
+    [SerializeField] public int maxStrengthMultiplier = 1;
+    [SerializeField] public int maxSpeedMultiplier = 1;
+    [SerializeField] public int maxDefenseMultiplier = 1;
 
     [Space]
     //Information Specific to individual versions of the creature
-    public int currentLevel = 1;
-    public int currentHealth;
-    public SO_Item_Equip currentItemEquipped;
-    public List<EStatusCondition> currentStatusConditions;
+    [SerializeField] public int currentLevel = 1;
+    [SerializeField] public int currentHealth;
+    [SerializeField] public SO_Item_Equip currentItemEquipped = null;
+    [SerializeField] public List<EStatusCondition> currentStatusConditions;
     //public List<Moves> currentMoves;
-    
-    private int currentEquipIncrease_Health;
-    private int currentEquipIncrease_Strength;
-    private int currentEquipIncrease_Speed;
-    private int currentEquipIncrease_Defense;
+
+    [SerializeField] public int currentEquipIncrease_Health;
+    [SerializeField] public int currentEquipIncrease_Strength;
+    [SerializeField] public int currentEquipIncrease_Speed;
+    [SerializeField] public int currentEquipIncrease_Defense;
 
 
     //======================= STATISTIC FUNCTIONS ==========================//
@@ -191,7 +191,7 @@ public class SO_CreatureData : ScriptableObject
         _childCreature.parentCreature = _parentCreature;
         
         _childCreature.creatureName = _parentCreature.creatureName;
-        _childCreature.creatureDescrition = _parentCreature.creatureDescrition;
+        _childCreature.creatureDescription = _parentCreature.creatureDescription;
         _childCreature.elementalType = _parentCreature.elementalType;
         _childCreature.frontSprite = _parentCreature.frontSprite;
         _childCreature.backSprite = _parentCreature.backSprite;

@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parentCreature: {fileID: 0}
   creatureName: Pikachu
-  creatureDescrition: Pika electric mouse
-  elementalType: 
+  creatureDescription: "Creature Description testing \nCreature Description testing
+    Creature \nDescription testing Creature Description \ntesting aaaaaa"
+  elementalType: 04000000
   frontSprite: {fileID: 21300000, guid: 6862e6209e55f484ca990ddbfb61af68, type: 3}
   backSprite: {fileID: 0}
   baseHealth: 64
@@ -30,3 +31,7 @@ MonoBehaviour:
   currentHealth: 64
   currentItemEquipped: {fileID: 0}
   currentStatusConditions: 
+  currentEquipIncrease_Health: 0
+  currentEquipIncrease_Strength: 0
+  currentEquipIncrease_Speed: 0
+  currentEquipIncrease_Defense: 0

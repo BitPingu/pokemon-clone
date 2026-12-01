@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parentCreature: {fileID: 0}
   creatureName: Squirtle
-  creatureDescrition: Creature Description
-  elementalType: 
+  creatureDescription: Creature Description
+  elementalType: 02000000
   frontSprite: {fileID: 21300000, guid: 72603341aab193b45b5946d8cc3892a1, type: 3}
   backSprite: {fileID: 0}
   baseHealth: 48
@@ -27,6 +27,10 @@ MonoBehaviour:
   maxSpeedMultiplier: 1
   maxDefenseMultiplier: 1
   currentLevel: 1
-  currentHealth: 50
+  currentHealth: 48
   currentItemEquipped: {fileID: 0}
   currentStatusConditions: 
+  currentEquipIncrease_Health: 0
+  currentEquipIncrease_Strength: 0
+  currentEquipIncrease_Speed: 0
+  currentEquipIncrease_Defense: 0
