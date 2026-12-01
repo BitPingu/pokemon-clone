@@ -11,6 +11,7 @@ public class BattleManager : MonoBehaviour
     // player input
     private PlayerInputHandler inputManager;
     private bool _prompt;
+    private int _switchIndex=1;
 
     private void Awake()
     {
@@ -44,8 +45,8 @@ public class BattleManager : MonoBehaviour
         enemy.transform.position = new Vector3(6, 0, 2);
 
         // start battle (transition state)
-        player.GetComponent<CreatureBase>().IsBattling = true;
-        enemy.GetComponent<CreatureBase>().IsBattling = true;
+        player.IsBattling = true;
+        enemy.IsBattling = true;
 
         Debug.Log("A wild " + enemy.Creature.Name + " appeared!");
         Debug.Log("Go " + player.Creature.Name + "!");
@@ -54,7 +55,7 @@ public class BattleManager : MonoBehaviour
             + " | " + enemy.Creature.Name + ": " + enemy.Creature.CurrentHealth + "/" + enemy.Creature.MaxHealth);
 
         // player always goes first (for now)
-        player.GetComponent<CreatureBase>().IsTurn = true;
+        player.IsTurn = true;
     }
 
     // battle ends (player or enemy faints, or run)
@@ -98,7 +99,7 @@ public class BattleManager : MonoBehaviour
         if (!_prompt)
         {
             Debug.Log("What will " + attacker.Creature.Name + " do?");
-            Debug.Log("F: Fight | C: Catch | R: Run");
+            Debug.Log("F: Fight | P: Switch | C: Catch | R: Run");
             _prompt = true;
         }
 
@@ -106,6 +107,35 @@ public class BattleManager : MonoBehaviour
         {
             // Fight
             Attack(attacker);
+            _prompt = false;
+        }
+
+        if (inputManager.PressedSwitchThisFrame())
+        {
+            // Switch
+            CreatureInstance creature = p.GetCreature(_switchIndex);
+            if (creature != null)
+            {
+                // spawn partner creature
+                p.SpawnCreature(creature, new Vector3(-3, 0, -3));
+                player = GameObject.FindWithTag("CaughtPokemon").GetComponent<CreatureBase>();
+                player.Creature = creature;
+                player.IsBattling = true;
+
+                Debug.Log("Go " + player.Creature.Name + "!");
+
+                Debug.Log(player.Creature.Name + ": " + player.Creature.CurrentHealth + "/" + player.Creature.MaxHealth
+                    + " | " + enemy.Creature.Name + ": " + enemy.Creature.CurrentHealth + "/" + enemy.Creature.MaxHealth);
+
+                player.IsTurn = true;
+                _switchIndex = _switchIndex == 1 ? 0 : 1;
+
+                Debug.Log(player.StateMachine.CurrentState);
+            }
+            else
+            {
+                Debug.Log("No available creatures in party!");
+            }
             _prompt = false;
         }
 

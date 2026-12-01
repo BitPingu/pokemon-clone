@@ -66,6 +66,23 @@ public class PlayerInputHandler : MonoBehaviour
         return action.FindAction("Fight").WasPressedThisFrame();
     }
 
+    // Switch Variables and Actions
+    private bool switchAction;
+    public bool SwitchCommand { get => switchAction; }
+    public void SwitchAction(InputAction.CallbackContext context)
+    {
+        if (context.started) return;
+        if (!isInputEnabled) return;
+
+        switchAction = context.ReadValue<bool>();
+    }
+
+    public bool PressedSwitchThisFrame()
+    {
+        if (!isInputEnabled) return false;
+        return action.FindAction("Switch").WasPressedThisFrame();
+    }
+
     // Catch Variables and Actions
     private bool catchAction;
     public bool CatchCommand { get => catchAction; }

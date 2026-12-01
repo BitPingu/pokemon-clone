@@ -43,6 +43,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Switch",
+                    "type": "Button",
+                    "id": "feb4cee0-9806-4f9e-bc4b-7eaea2601e71",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Catch",
                     "type": "Button",
                     "id": "82043869-481d-4e62-bb1c-35ff95a08c98",
@@ -301,6 +310,17 @@
                     "processors": "",
                     "groups": ";Keyboard",
                     "action": "Catch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d721a95e-9180-4780-acdc-63f7a0dcb32b",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard",
+                    "action": "Switch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -74,4 +74,13 @@ public class PlayerBase : MonoBehaviour
 
         return null; // all creatures have fainted
     }
+
+    // Gets the selected creature in the party
+    public CreatureInstance GetCreature(int index)
+    {
+        if (index >= 0 && index < _party.Count && _party[index] != null)
+            return _party[index];
+        else
+            return null;
+    }
 }
