@@ -26,6 +26,7 @@ public class PlayerCollision : MonoBehaviour
 
             // Save partner and enemy
             DontDestroyOnLoad(GameObject.FindWithTag("CaughtPokemon"));
+            other.transform.SetParent(null);
             DontDestroyOnLoad(other);
 
             //Start Battle

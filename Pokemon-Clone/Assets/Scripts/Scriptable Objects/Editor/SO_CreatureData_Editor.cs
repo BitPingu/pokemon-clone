@@ -1,10 +1,6 @@
-using log4net.DateFormatter;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
+
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.Assertions.Must;
 
 [CustomEditor(typeof(SO_CreatureData))]
 [CanEditMultipleObjects]
@@ -438,7 +434,7 @@ public class SO_CreatureData_Editor : Editor
             }
         }
 
-        //HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
+        HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
 
         // ===== CLOSE CREATURE ELEMENTS DROPDOWN ===== //
         if (e.type == EventType.MouseDown ||
