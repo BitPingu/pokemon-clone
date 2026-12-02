@@ -29,8 +29,8 @@ MonoBehaviour:
   maxStrengthMultiplier: 1
   maxSpeedMultiplier: 1
   maxDefenseMultiplier: 1
-  currentLevel: 1
-  currentHealth: 77
+  currentLevel: 6
+  currentHealth: 154
   currentItemEquipped: {fileID: 0}
   currentStatusConditions: 
   currentEquipIncrease_Health: 0
@@ -58,7 +58,7 @@ MonoBehaviour:
   elementalType: 0300000005000000
   frontSprite: {fileID: 21300000, guid: 5bd02f5f10c4e5d42b5926beeaa20848, type: 3}
   backSprite: {fileID: 0}
-  baseHealth: 68
+  baseHealth: 73
   baseStrength: 37
   baseSpeed: 28
   baseDefense: 60
@@ -66,8 +66,8 @@ MonoBehaviour:
   maxStrengthMultiplier: 1
   maxSpeedMultiplier: 1
   maxDefenseMultiplier: 1
-  currentLevel: 1
-  currentHealth: 77
+  currentLevel: 18
+  currentHealth: 68
   currentItemEquipped: {fileID: 11400000, guid: abb37350d5a1bc84582197ce3cdc4545,
     type: 2}
   currentStatusConditions: 0400000001000000

@@ -25,6 +25,12 @@ public class CreatureInstance
     {
         this.CreatureData = creatureData;
         
+        if(creatureData == null)
+        {
+            Debug.LogWarning($"WARNING: Creature: {this.Name} doesn't have an SO_CreatureData attached. Please set one");
+            return;
+        }
+
         // set starting health
         this.CurrentHealth = MaxHealth;
     }

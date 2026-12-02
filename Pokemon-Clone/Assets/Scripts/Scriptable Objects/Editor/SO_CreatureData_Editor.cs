@@ -60,6 +60,9 @@ public class SO_CreatureData_Editor : Editor
     //Dropdowns
     private bool elementDropdown = false;
 
+    //Drag Controls
+    private float dragStartX;
+    private int dragStartValue;
 
     //Colours 
     Color buttonNormalColor = new Color32(88, 88, 88, 255);
@@ -107,7 +110,7 @@ public class SO_CreatureData_Editor : Editor
         _currentEquipIncrease_Defense = serializedObject.FindProperty("currentEquipIncrease_Defense");
 
         singleLine = EditorGUIUtility.singleLineHeight;
-        //_creatureDataTarget = (SO_CreatureData)target;
+        _creatureDataTarget = (SO_CreatureData)target;
         isParentObject = _parentCreature.objectReferenceValue == null;
         isInEditMode = isParentObject;
         GetElementIconAssetPaths();
@@ -367,8 +370,37 @@ public class SO_CreatureData_Editor : Editor
         #endregion Creature Sprite Information
 
 
-        #region CHILD CREATURE CONTENTS
+        
 
+
+        #region CHILD CREATURE CONTENTS
+        if(isParentObject == false)
+        {
+            // ===== CHILD CREATURE INFORMATION HEADER ===== //
+            headerRect = new Rect(leftMargin, lastRect.y + lastRect.height + headerSpace, Screen.width - leftMargin * 2, headerStyle.fontSize);
+            lastRect = headerRect;
+            EditorGUI.LabelField(headerRect, "Child Creature Information", headerStyle);
+
+            // ===== CURRENT LEVEL ===== //
+            Rect currentLevelRect = new Rect(lastRect.x, lastRect.y + lastRect.height + 5, lastRect.width, singleLine);
+            lastRect = currentLevelRect;
+            DrawInt(lastRect, _currentLevel, 100);
+
+            // ===== CURRENT HEALTH ===== //
+            Rect currentHealthRect = new Rect(lastRect.x, lastRect.y + lastRect.height + 5, lastRect.width - 50, singleLine);
+            lastRect = currentHealthRect;
+
+            Rect healthSliderRect = new Rect(lastRect.x + EditorGUIUtility.labelWidth, lastRect.y + singleLine / 3,
+                                            ((lastRect.x + EditorGUIUtility.labelWidth) - (_creatureDataTarget.GetMaxHealth() / 2)) * (_currentHealth.intValue / (_creatureDataTarget.GetMaxHealth() * 1.00f)),
+                                             6f);
+
+            EditorGUI.DrawRect(healthSliderRect, GetGradientFromValue(_currentHealth.intValue, _creatureDataTarget.GetMaxHealth()));
+            EditorGUI.IntSlider(lastRect, _currentHealth, 0, _creatureDataTarget.GetMaxHealth(), "Current Health");
+            EditorGUI.LabelField(new Rect(lastRect.x + lastRect.width + 5, lastRect.y, 50, singleLine), $"/ {_creatureDataTarget.GetMaxHealth()}");
+
+
+
+        }
 
         #endregion CHILD CREATURE CONTENTS
 
@@ -406,7 +438,7 @@ public class SO_CreatureData_Editor : Editor
             }
         }
 
-        HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
+        //HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
 
         // ===== CLOSE CREATURE ELEMENTS DROPDOWN ===== //
         if (e.type == EventType.MouseDown ||
@@ -419,6 +451,89 @@ public class SO_CreatureData_Editor : Editor
 
         serializedObject.ApplyModifiedProperties();
 
+    }
+
+    private void DrawInt(Rect rect, SerializedProperty property, int maxValue)
+    {
+        rect.width = Screen.width - leftMargin * 2;
+        GUIStyle style = new GUIStyle(GUI.skin.textField);
+        style.alignment = TextAnchor.MiddleCenter;
+        Event evnt = Event.current;
+        float endOfScreenX = rect.width;
+        float buttonSize = 20;
+
+        Rect labelRect = new Rect(rect.x, rect.y, EditorGUIUtility.labelWidth, rect.height);
+        Rect minusButtonRect = new Rect(rect.x + labelRect.width, rect.y, buttonSize, buttonSize);
+
+        //To keep the int field from extending if the inspector window is too narrow
+        float endOfScreenDifference = (rect.x + labelRect.width + minusButtonRect.width) - endOfScreenX;
+        float subtractEndOfScreenX = rect.x + labelRect.width + minusButtonRect.width > endOfScreenX ? endOfScreenDifference : 0;
+        Rect intFieldRect = new Rect(rect.x + labelRect.width + minusButtonRect.width, rect.y, EditorGUIUtility.fieldWidth - subtractEndOfScreenX, rect.height);
+        Rect plusButtonRect = new Rect(intFieldRect.x + intFieldRect.width, rect.y, 20, 20);
+
+        //DRAWING CONTENT ON SCREEN
+        EditorGUI.LabelField(rect, property.displayName);
+
+        property.intValue = EditorGUI.IntField(intFieldRect, property.intValue, style);
+
+        #region Drag Contents
+        //Gets the action we're doing with out mouse on this element
+        //Gets an ID for a control that cannot receive keyboard focus (A button)
+        
+        int dragControlID = GUIUtility.GetControlID(FocusType.Passive, labelRect);
+        int value = property.intValue;
+
+        switch(evnt.GetTypeForControl(dragControlID))
+        {
+            case EventType.MouseDown:
+                if(labelRect.Contains(evnt.mousePosition))
+                {
+                    GUIUtility.hotControl = dragControlID;
+                    dragStartX = evnt.mousePosition.x;
+                    dragStartValue = value;
+                    evnt.Use();
+                }
+                break;
+            case EventType.MouseDrag:
+                if(GUIUtility.hotControl == dragControlID)
+                {
+                    float delta = evnt.mousePosition.x - dragStartX;
+                    int sensitivity = (int)dragStartValue + Mathf.RoundToInt(delta * 0.2f);
+                    value = sensitivity;
+                    evnt.Use();
+                }
+                break;
+            case EventType.MouseUp:
+                if(GUIUtility.hotControl == dragControlID)
+                {
+                    GUIUtility.hotControl = 0;
+                    evnt.Use();
+                }
+                break;
+        }
+
+        //Change the mouse cursor if it's over the label rect
+        if(labelRect.Contains(evnt.mousePosition))
+        {
+            EditorGUIUtility.AddCursorRect(new Rect(0, 0, 500, 500), MouseCursor.SlideArrow);
+        }
+
+        #endregion
+
+
+        if (GUI.Button(minusButtonRect, "-"))
+        {
+            value--;
+            Event.current.Use();
+        }
+        if (GUI.Button(plusButtonRect, "+"))
+        {
+            value++;
+            Event.current.Use();
+        }
+
+        //Clamp so it doesn't go below 0
+        property.intValue = Mathf.Clamp(value, 0, maxValue);
     }
 
     private void DrawTexture(Rect rect, SerializedProperty property, bool dropDownToAffect)

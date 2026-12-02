@@ -2184,7 +2184,7 @@ PrefabInstance:
         type: 3}
       propertyPath: creature
       value: 
-      objectReference: {fileID: -4180939374237284894, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
+      objectReference: {fileID: -1016800204609470107, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
         type: 2}
     - target: {fileID: 5508639852931746188, guid: d2cb9e71cdb559940b51015722778685,
         type: 3}
