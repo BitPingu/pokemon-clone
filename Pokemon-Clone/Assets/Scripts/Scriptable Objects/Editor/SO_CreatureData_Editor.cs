@@ -52,9 +52,11 @@ public class SO_CreatureData_Editor : Editor
 
     //Get a list of all the element Icons to use in the Editor Window
     private Texture[] elementIconPaths = new Texture[(int)EElementalType.MAX];
+    private Texture[] statusIconPaths = new Texture[(int)EStatusCondition.MAX];
 
     //Dropdowns
     private bool elementDropdown = false;
+    private bool statusDropdown = false;
 
     //Drag Controls
     private float dragStartX;
@@ -69,7 +71,9 @@ public class SO_CreatureData_Editor : Editor
     private GUIStyle creatureNameStyle;
     private GUIStyle headerStyle;
     private GUIStyle normalStyle;
+    private GUIStyle grayedOutStyle;
     private GUIStyle normalCenteredStyle;
+    private GUIStyle normalRightStyle;
     private GUIStyle buttonStyle;
     private GUIStyle textAreaStyle;
     private GUIStyle textAreaNoEditStyle;
@@ -156,6 +160,17 @@ public class SO_CreatureData_Editor : Editor
         normalCenteredStyle.fontStyle = FontStyle.Normal;
         normalCenteredStyle.normal.textColor = Color.white;
 
+        normalRightStyle = new GUIStyle();
+        normalRightStyle.alignment = TextAnchor.MiddleRight;
+        normalRightStyle.fontSize = 12;
+        normalRightStyle.fontStyle = FontStyle.Normal;
+        normalRightStyle.normal.textColor = Color.white;
+
+        grayedOutStyle = new GUIStyle();
+        grayedOutStyle.alignment = TextAnchor.MiddleLeft;
+        grayedOutStyle.fontSize = 11;
+        grayedOutStyle.fontStyle = FontStyle.Normal;
+        grayedOutStyle.normal.textColor = Color.gray;
 
         headerStyle = new GUIStyle();
         headerStyle.alignment = TextAnchor.UpperLeft;
@@ -189,11 +204,19 @@ public class SO_CreatureData_Editor : Editor
         {
             elementIconPaths[i] = AssetDatabase.LoadAssetAtPath<Texture>($"Assets/Art/Sprites/Element Icons/ElementIcon_{(EElementalType)i}.png");
         }
+
+        statusIconPaths = new Texture[(int)EStatusCondition.MAX];
+
+        for (int i = 0; i < (int)EStatusCondition.MAX; i++)
+        {
+            statusIconPaths[i] = AssetDatabase.LoadAssetAtPath<Texture>($"Assets/Art/Sprites/Status Icons/StatusIcon_{(EStatusCondition)i}.png");
+        }
     }
 
     public override void OnInspectorGUI()
     {
         //base.OnInspectorGUI();
+
 
         GUIStyleInitialization();
         Event e = Event.current;
@@ -221,7 +244,7 @@ public class SO_CreatureData_Editor : Editor
         Rect halfLeftRect = new Rect(leftMargin, 0, Screen.width / 2, singleLine);
         Rect halfRightRect = new Rect(thirdLeftRect.width + leftMargin, 0, Screen.width - leftMargin * 2, singleLine);
         Rect headerRect = new Rect(leftMargin, lastRect.y + lastRect.height + headerSpace, Screen.width - leftMargin * 2, headerStyle.fontSize);
-
+        Rect statusRect = new Rect();
         #region Creature Top Information
 
 
@@ -256,7 +279,8 @@ public class SO_CreatureData_Editor : Editor
             }
             if (GUI.Button(elementRemoveRect, "-"))
             {
-                _elementalType.arraySize -= 1;
+                if(_elementalType.arraySize > 0)
+                    _elementalType.arraySize -= 1;
             }
         }
        
@@ -301,41 +325,27 @@ public class SO_CreatureData_Editor : Editor
         lastRect = headerRect;
         EditorGUI.LabelField(headerRect, "Base Stats", headerStyle);
 
-        int statLabelWidth = 150;
+        //Draw the "Mult" text for the multipliers
+        if(!isParentObject)
+        {
+            EditorGUI.LabelField(new Rect(Screen.width - leftMargin, headerRect.y, 0, singleLine), "Multiplier", normalRightStyle);
+
+        }
+
         int maxBaseStat = 100;
-        Rect statLabelRect = new Rect(lastRect.x, lastRect.y + lastRect.height + 5, statLabelWidth, singleLine);
-    
+       
+
         //Draw HP Slider
-        lastRect = statLabelRect;
-        Rect statSliderRect = new Rect(lastRect.x + lastRect.width, lastRect.y, Screen.width - lastRect.x - lastRect.width - leftMargin, singleLine);
-        Rect statSliderDrawRect = new Rect(statSliderRect.x, statSliderRect.y + singleLine /3, (statSliderRect.width - (maxBaseStat/2)) * (_baseHealth.intValue / (maxBaseStat * 1.00f)), 6f);
-        EditorGUI.LabelField(lastRect, "Base Health");
-        EditorGUI.DrawRect(statSliderDrawRect, GetGradientFromValue(_baseHealth.intValue, maxBaseStat));
-        DrawSlider(statSliderRect, statSliderDrawRect, _baseHealth);
+        DrawStatBar(_baseHealth, _maxHealthMultiplier, "Base Health", maxBaseStat);
 
         //Draw Strength Slider
-        lastRect.y += singleLine + 5;
-        statSliderRect = new Rect(lastRect.x + lastRect.width, lastRect.y, Screen.width - lastRect.x - lastRect.width - leftMargin, singleLine);
-        statSliderDrawRect = new Rect(statSliderRect.x, statSliderRect.y + singleLine / 3, (statSliderRect.width - (maxBaseStat / 2)) * (_baseStrength.intValue / (maxBaseStat * 1.00f)), 6f);
-        EditorGUI.LabelField(lastRect, "Base Strength");
-        EditorGUI.DrawRect(statSliderDrawRect, GetGradientFromValue(_baseStrength.intValue, maxBaseStat));
-        DrawSlider(statSliderRect, statSliderDrawRect, _baseStrength);
+        DrawStatBar(_baseStrength, _maxStrengthMultiplier, "Base Strength", maxBaseStat);
 
         //Draw Defense Slider
-        lastRect.y += singleLine + 5;
-        statSliderRect = new Rect(lastRect.x + lastRect.width, lastRect.y, Screen.width - lastRect.x - lastRect.width - leftMargin, singleLine);
-        statSliderDrawRect = new Rect(statSliderRect.x, statSliderRect.y + singleLine / 3, (statSliderRect.width - (maxBaseStat / 2)) * (_baseDefense.intValue / (maxBaseStat * 1.00f)), 6f);
-        EditorGUI.LabelField(lastRect, "Base Defense");
-        EditorGUI.DrawRect(statSliderDrawRect, GetGradientFromValue(_baseDefense.intValue, maxBaseStat));
-        DrawSlider(statSliderRect, statSliderDrawRect, _baseDefense);
+        DrawStatBar(_baseDefense, _maxDefenseMultiplier, "Base Defense", maxBaseStat);
 
         //Draw Speed Slider
-        lastRect.y += singleLine + 5;
-        statSliderRect = new Rect(lastRect.x + lastRect.width, lastRect.y,Screen.width - lastRect.x - lastRect.width - leftMargin, singleLine);
-        statSliderDrawRect = new Rect(statSliderRect.x, statSliderRect.y + singleLine / 3, (statSliderRect.width - (maxBaseStat / 2)) * (_baseSpeed.intValue / (maxBaseStat * 1.00f)), 6f);
-        EditorGUI.LabelField(lastRect, "Base Speed");
-        EditorGUI.DrawRect(statSliderDrawRect, GetGradientFromValue(_baseSpeed.intValue, maxBaseStat));
-        DrawSlider(statSliderRect, statSliderDrawRect, _baseSpeed);
+        DrawStatBar(_baseSpeed, _maxSpeedMultiplier, "Base Speed", maxBaseStat);
 
         #endregion Base Stats Information
 
@@ -366,7 +376,6 @@ public class SO_CreatureData_Editor : Editor
         #endregion Creature Sprite Information
 
 
-        
 
 
         #region CHILD CREATURE CONTENTS
@@ -377,10 +386,14 @@ public class SO_CreatureData_Editor : Editor
             lastRect = headerRect;
             EditorGUI.LabelField(headerRect, "Child Creature Information", headerStyle);
 
+
+
             // ===== CURRENT LEVEL ===== //
             Rect currentLevelRect = new Rect(lastRect.x, lastRect.y + lastRect.height + 5, lastRect.width, singleLine);
             lastRect = currentLevelRect;
             DrawInt(lastRect, _currentLevel, 100);
+
+
 
             // ===== CURRENT HEALTH ===== //
             Rect currentHealthRect = new Rect(lastRect.x, lastRect.y + lastRect.height + 5, lastRect.width - 50, singleLine);
@@ -394,8 +407,48 @@ public class SO_CreatureData_Editor : Editor
             EditorGUI.IntSlider(lastRect, _currentHealth, 0, _creatureDataTarget.GetMaxHealth(), "Current Health");
             EditorGUI.LabelField(new Rect(lastRect.x + lastRect.width + 5, lastRect.y, 50, singleLine), $"/ {_creatureDataTarget.GetMaxHealth()}");
 
+            // ===== CURRENT EQUIP ITEM ===== //
+            Rect currentItemRect = new Rect(leftMargin, lastRect.y + lastRect.height + 5, Screen.width - leftMargin * 2, singleLine);
+            lastRect = currentItemRect;
+
+            EditorGUI.PropertyField(currentItemRect, _currentItemEquipped);
+
+            #region Child Status Condition
+            // ===== STATUS CONDITIONS ===== //
+            Rect statusConditionLabelRect = new Rect(leftMargin, lastRect.y + lastRect.height + 5, Screen.width - leftMargin * 2, singleLine);
+            lastRect = statusConditionLabelRect;
+            EditorGUI.LabelField(statusConditionLabelRect, "Current Status Conditions");
 
 
+            //Display elements
+            statusRect = new Rect(leftMargin, lastRect.y + lastRect.height + 5, 70, 25);
+            lastRect = statusRect;
+            for (int i = 0; i < _currentStatusConditions.arraySize; i++)
+            {
+                Rect newRect = new Rect(lastRect.x + (lastRect.width * i), lastRect.y, lastRect.width, lastRect.height);
+
+                GUI.DrawTexture(newRect, statusIconPaths[_currentStatusConditions.GetArrayElementAtIndex(i).enumValueIndex]);
+            }
+
+            //DRAW THE + and - Buttons for adding or removing an element Typing
+            
+            Rect statusAddRect = new Rect(lastRect.x + lastRect.width * _currentStatusConditions.arraySize, lastRect.y, lastRect.height, lastRect.height);
+            Rect statusRemoveRect = new Rect(statusAddRect.x + statusAddRect.width, lastRect.y, lastRect.height, lastRect.height);
+            if (GUI.Button(statusAddRect, "+"))
+            {
+                statusDropdown = true;
+                elementDropdown = false;
+            }
+            if (GUI.Button(statusRemoveRect, "-"))
+            {
+                statusDropdown = false;
+
+                if (_currentStatusConditions.arraySize > 0)
+                    _currentStatusConditions.arraySize -= 1;
+            }
+            #endregion Child Status Condition
+
+          
         }
 
         #endregion CHILD CREATURE CONTENTS
@@ -434,6 +487,41 @@ public class SO_CreatureData_Editor : Editor
             }
         }
 
+        // ===== CREATURE STATUS DROPDOWN ===== //
+        selectionRect = new Rect();
+        if (statusDropdown == true)
+        {
+            int currentSelected = -1;
+            int selectionWidth = 250;
+            float x = Mathf.Max(statusRect.x - (selectionWidth / 4), leftMargin);
+            selectionRect = new Rect(x, statusRect.y + statusRect.height, selectionWidth, 100);
+
+            EditorGUI.DrawRect(selectionRect, buttonNormalColor);
+            currentSelected = GUI.SelectionGrid(selectionRect, currentSelected, statusIconPaths, 3, buttonStyle);
+
+
+            if (currentSelected != -1)
+            {
+                bool alreadyContainsStatus = false;
+                elementDropdown = false;
+
+                //Check to see if contains element already
+                for (int i = 0; i < _currentStatusConditions.arraySize; i++)
+                {
+                    if (_currentStatusConditions.GetArrayElementAtIndex(i).enumValueIndex == currentSelected) alreadyContainsStatus = true;
+                }
+
+                if (!alreadyContainsStatus)
+                {
+                    _currentStatusConditions.arraySize = _currentStatusConditions.arraySize + 1;
+                    _currentStatusConditions.GetArrayElementAtIndex(_currentStatusConditions.arraySize - 1).enumValueFlag = currentSelected;
+                }
+
+            }
+        }
+
+
+
         HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
 
         // ===== CLOSE CREATURE ELEMENTS DROPDOWN ===== //
@@ -442,11 +530,34 @@ public class SO_CreatureData_Editor : Editor
            e.type == EventType.MouseLeaveWindow)
         {
             elementDropdown = false;
+            statusDropdown = false;
         }
 
 
         serializedObject.ApplyModifiedProperties();
 
+    }
+
+    private void DrawStatBar(SerializedProperty _baseProperty, SerializedProperty _multiplierProperty, string labelName, int maxValue)
+    {
+        int widthMultiplierVisibleSubtraction = isParentObject ? 0 : 50;
+        float multiplierWidth = 35;
+        int statLabelWidth = 120;
+        Rect statLabelRect = new Rect(lastRect.x, lastRect.y + lastRect.height + 5, statLabelWidth, singleLine);
+
+        //Draw Speed Slider
+        lastRect.y += singleLine + 5;
+        Rect statSliderRect = new Rect(statLabelRect.x + statLabelRect.width, lastRect.y, Screen.width - leftMargin * 2 - statLabelWidth - widthMultiplierVisibleSubtraction, singleLine);
+        Rect statSliderDrawRect = new Rect(statSliderRect.x, statSliderRect.y + singleLine / 3, (statSliderRect.width - (maxValue / 2)) * (_baseProperty.intValue / (maxValue * 1.00f)), 6f);
+        EditorGUI.LabelField(statLabelRect, labelName);
+        EditorGUI.DrawRect(statSliderDrawRect, GetGradientFromValue(_baseProperty.intValue, maxValue));
+
+        DrawSlider(statSliderRect, statSliderDrawRect, _baseProperty);
+        if (!isParentObject)
+        {
+            _multiplierProperty.floatValue = EditorGUI.FloatField(new Rect(Screen.width - leftMargin - multiplierWidth, lastRect.y, multiplierWidth, singleLine), _multiplierProperty.floatValue);
+            if(_multiplierProperty.floatValue != 1) EditorGUI.LabelField(new Rect(statSliderRect.x + statSliderDrawRect.width + 30, statSliderRect.y, 100, singleLine), $"({_baseProperty.intValue * _multiplierProperty.floatValue})", grayedOutStyle);
+        }
     }
 
     private void DrawInt(Rect rect, SerializedProperty property, int maxValue)

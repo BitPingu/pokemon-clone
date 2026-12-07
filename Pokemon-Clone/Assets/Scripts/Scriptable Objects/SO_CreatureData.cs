@@ -36,10 +36,10 @@ public class SO_CreatureData : ScriptableObject
 
     //[Header("Current Creature Properties")]
     //If we want to add a multiplier to the creature stats. Manually buffing them
-    [SerializeField] public int maxHealthMultiplier = 1;
-    [SerializeField] public int maxStrengthMultiplier = 1;
-    [SerializeField] public int maxSpeedMultiplier = 1;
-    [SerializeField] public int maxDefenseMultiplier = 1;
+    [SerializeField] public float maxHealthMultiplier = 1;
+    [SerializeField] public float maxStrengthMultiplier = 1;
+    [SerializeField] public float maxSpeedMultiplier = 1;
+    [SerializeField] public float maxDefenseMultiplier = 1;
 
     [Space]
     //Information Specific to individual versions of the creature

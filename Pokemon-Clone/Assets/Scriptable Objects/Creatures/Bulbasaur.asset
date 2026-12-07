@@ -25,12 +25,12 @@ MonoBehaviour:
   baseStrength: 59
   baseSpeed: 36
   baseDefense: 64
-  maxHealthMultiplier: 5
+  maxHealthMultiplier: 1
   maxStrengthMultiplier: 1
   maxSpeedMultiplier: 1
   maxDefenseMultiplier: 1
-  currentLevel: 100
-  currentHealth: 157
+  currentLevel: 7
+  currentHealth: 103
   currentItemEquipped: {fileID: 0}
   currentStatusConditions: 
   currentEquipIncrease_Health: 0
@@ -58,16 +58,16 @@ MonoBehaviour:
   elementalType: 0300000005000000
   frontSprite: {fileID: 21300000, guid: 5bd02f5f10c4e5d42b5926beeaa20848, type: 3}
   backSprite: {fileID: 0}
-  baseHealth: 95
-  baseStrength: 44
-  baseSpeed: 28
-  baseDefense: 55
+  baseHealth: 77
+  baseStrength: 64
+  baseSpeed: 63
+  baseDefense: 45
   maxHealthMultiplier: 5
   maxStrengthMultiplier: 1
   maxSpeedMultiplier: 1
   maxDefenseMultiplier: 1
   currentLevel: 18
-  currentHealth: 438
+  currentHealth: 510
   currentItemEquipped: {fileID: 11400000, guid: abb37350d5a1bc84582197ce3cdc4545,
     type: 2}
   currentStatusConditions: 0400000001000000
@@ -103,6 +103,43 @@ MonoBehaviour:
   maxDefenseMultiplier: 1
   currentLevel: 1
   currentHealth: 77
+  currentItemEquipped: {fileID: 0}
+  currentStatusConditions: 
+  currentEquipIncrease_Health: 0
+  currentEquipIncrease_Strength: 0
+  currentEquipIncrease_Speed: 0
+  currentEquipIncrease_Defense: 0
+--- !u!114 &8759777652264174733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42ca06f8bf3a824da82ec685f7aebee, type: 3}
+  m_Name: Bulbasaur_Child
+  m_EditorClassIdentifier: 
+  parentCreature: {fileID: 11400000}
+  creatureName: Bulbasaur
+  creatureDescription: Testing This is so Cool!! Testing This is so Cool!! Testing
+    This is so Cool!! Testing This is so Cool!!Testing This is so Cool!!Testing This
+    is so Cool!!Testing This is so Cool!!Testing This is so Cool!!Testing This is
+    so Cool!!
+  elementalType: 0300000005000000
+  frontSprite: {fileID: 21300000, guid: 5bd02f5f10c4e5d42b5926beeaa20848, type: 3}
+  backSprite: {fileID: 0}
+  baseHealth: 100
+  baseStrength: 72
+  baseSpeed: 28
+  baseDefense: 55
+  maxHealthMultiplier: 5
+  maxStrengthMultiplier: 1
+  maxSpeedMultiplier: 1
+  maxDefenseMultiplier: 1
+  currentLevel: 1
+  currentHealth: 50
   currentItemEquipped: {fileID: 0}
   currentStatusConditions: 
   currentEquipIncrease_Health: 0

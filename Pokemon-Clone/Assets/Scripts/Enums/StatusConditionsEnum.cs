@@ -1,11 +1,10 @@
 
 public enum EStatusCondition
 {
-    None,   //Does nothing
     Sleep,
     Burn,
     Poison,
-    Paralyzed,
+    Paralysis,
     Frozen,
 
     MAX //last entry for getting length of enum
