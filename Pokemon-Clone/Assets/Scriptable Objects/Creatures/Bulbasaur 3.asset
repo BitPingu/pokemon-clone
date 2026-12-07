@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42ca06f8bf3a824da82ec685f7aebee, type: 3}
+  m_Name: Bulbasaur 3
+  m_EditorClassIdentifier: 
+  parentCreature: {fileID: 0}
+  creatureName: Bulbasaur
+  creatureDescription: Creature Descriptiontesttest
+  elementalType: 0300000005000000
+  frontSprite: {fileID: 21300000, guid: 5bd02f5f10c4e5d42b5926beeaa20848, type: 3}
+  backSprite: {fileID: 0}
+  availableMoves:
+  - move: {fileID: 11400000, guid: 3f32a6c6c6b117f4da2f3fe3e0d12cd7, type: 2}
+    moveUnlockLevel: 1
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 11400000, guid: b80bea3c608f4df4b81116101a5b24a0, type: 2}
+    moveUnlockLevel: 1
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 11400000, guid: 4b1257afb6d00504793728aa6dcf54ee, type: 2}
+    moveUnlockLevel: 2
+    moveUnlockItem: {fileID: 0}
+  baseHealth: 76
+  baseStrength: 100
+  baseSpeed: 50
+  baseDefense: 50
+  maxHealthMultiplier: 1
+  maxStrengthMultiplier: 1
+  maxSpeedMultiplier: 1
+  maxDefenseMultiplier: 1
+  currentLevel: 1
+  currentHealth: 76
+  currentItemEquipped: {fileID: 0}
+  currentStatusConditions: 
+  currentMoves:
+  - move: {fileID: 0}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 0}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 0}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 0}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  currentEquipIncrease_Health: 0
+  currentEquipIncrease_Strength: 0
+  currentEquipIncrease_Speed: 0
+  currentEquipIncrease_Defense: 0
+--- !u!114 &1072909457008465270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42ca06f8bf3a824da82ec685f7aebee, type: 3}
+  m_Name: Bulbasaur 3_Child
+  m_EditorClassIdentifier: 
+  parentCreature: {fileID: 11400000}
+  creatureName: Bulbasaur
+  creatureDescription: Creature Descriptiontesttest
+  elementalType: 0300000005000000
+  frontSprite: {fileID: 21300000, guid: 5bd02f5f10c4e5d42b5926beeaa20848, type: 3}
+  backSprite: {fileID: 0}
+  availableMoves:
+  - move: {fileID: 11400000, guid: 3f32a6c6c6b117f4da2f3fe3e0d12cd7, type: 2}
+    moveUnlockLevel: 1
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 11400000, guid: b80bea3c608f4df4b81116101a5b24a0, type: 2}
+    moveUnlockLevel: 1
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 11400000, guid: 4b1257afb6d00504793728aa6dcf54ee, type: 2}
+    moveUnlockLevel: 2
+    moveUnlockItem: {fileID: 0}
+  baseHealth: 76
+  baseStrength: 100
+  baseSpeed: 50
+  baseDefense: 50
+  maxHealthMultiplier: 1
+  maxStrengthMultiplier: 1
+  maxSpeedMultiplier: 1
+  maxDefenseMultiplier: 1
+  currentLevel: 1
+  currentHealth: 76
+  currentItemEquipped: {fileID: 0}
+  currentStatusConditions: 0100000000000000
+  currentMoves:
+  - move: {fileID: 11400000, guid: 3f32a6c6c6b117f4da2f3fe3e0d12cd7, type: 2}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 11400000, guid: b80bea3c608f4df4b81116101a5b24a0, type: 2}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 0}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 0}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  currentEquipIncrease_Health: 0
+  currentEquipIncrease_Strength: 0
+  currentEquipIncrease_Speed: 0
+  currentEquipIncrease_Defense: 0
+--- !u!114 &3790321992273216959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42ca06f8bf3a824da82ec685f7aebee, type: 3}
+  m_Name: Bulbasaur 3_Child
+  m_EditorClassIdentifier: 
+  parentCreature: {fileID: 11400000}
+  creatureName: Bulbasaur
+  creatureDescription: Creature Descriptiontesttest
+  elementalType: 0300000005000000
+  frontSprite: {fileID: 21300000, guid: 5bd02f5f10c4e5d42b5926beeaa20848, type: 3}
+  backSprite: {fileID: 0}
+  availableMoves:
+  - move: {fileID: 11400000, guid: 3f32a6c6c6b117f4da2f3fe3e0d12cd7, type: 2}
+    moveUnlockLevel: 1
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 11400000, guid: b80bea3c608f4df4b81116101a5b24a0, type: 2}
+    moveUnlockLevel: 1
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 11400000, guid: 4b1257afb6d00504793728aa6dcf54ee, type: 2}
+    moveUnlockLevel: 2
+    moveUnlockItem: {fileID: 0}
+  baseHealth: 76
+  baseStrength: 100
+  baseSpeed: 50
+  baseDefense: 50
+  maxHealthMultiplier: 1
+  maxStrengthMultiplier: 1
+  maxSpeedMultiplier: 1
+  maxDefenseMultiplier: 1
+  currentLevel: 1
+  currentHealth: 71
+  currentItemEquipped: {fileID: 0}
+  currentStatusConditions: 
+  currentMoves:
+  - move: {fileID: 11400000, guid: 4b1257afb6d00504793728aa6dcf54ee, type: 2}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 11400000, guid: 3f32a6c6c6b117f4da2f3fe3e0d12cd7, type: 2}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 0}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 0}
+    moveUnlockLevel: 0
+    moveUnlockItem: {fileID: 0}
+  currentEquipIncrease_Health: 0
+  currentEquipIncrease_Strength: 0
+  currentEquipIncrease_Speed: 0
+  currentEquipIncrease_Defense: 0

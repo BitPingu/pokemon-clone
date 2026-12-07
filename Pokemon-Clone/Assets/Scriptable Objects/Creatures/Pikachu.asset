@@ -19,6 +19,7 @@ MonoBehaviour:
   elementalType: 04000000
   frontSprite: {fileID: 21300000, guid: 6862e6209e55f484ca990ddbfb61af68, type: 3}
   backSprite: {fileID: 0}
+  availableMoves: []
   baseHealth: 64
   baseStrength: 30
   baseSpeed: 50
@@ -31,6 +32,11 @@ MonoBehaviour:
   currentHealth: 64
   currentItemEquipped: {fileID: 0}
   currentStatusConditions: 
+  currentMoves:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   currentEquipIncrease_Health: 0
   currentEquipIncrease_Strength: 0
   currentEquipIncrease_Speed: 0

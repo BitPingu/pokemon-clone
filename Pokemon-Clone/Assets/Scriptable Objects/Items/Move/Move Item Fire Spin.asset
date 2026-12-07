@@ -17,5 +17,4 @@ MonoBehaviour:
   itemType: 3
   itemSprite: {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
   creaturesAbleToLearnMove:
-  - {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661, type: 2}
-  - {fileID: 11400000, guid: 68faaef7cd6099044b44c21c486e6ea3, type: 2}
+  - {fileID: 11400000, guid: 495f5111952264ebbbdd4cafd035ef31, type: 2}

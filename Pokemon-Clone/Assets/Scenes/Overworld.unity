@@ -538,8 +538,7 @@ PrefabInstance:
         type: 3}
       propertyPath: creaturePool.Array.data[0]
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[1]
@@ -643,8 +642,7 @@ PrefabInstance:
         type: 3}
       propertyPath: creatureSpawnPool.Array.data[3].creatureData
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1032,8 +1030,7 @@ PrefabInstance:
         type: 3}
       propertyPath: creaturePool.Array.data[0]
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[1]
@@ -1099,44 +1096,37 @@ PrefabInstance:
         type: 3}
       propertyPath: creaturePool.Array.data[0].creature
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[1].creature
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[2].creature
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[3].creature
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[4].creature
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool2.Array.data[0].creatureData
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool2.Array.data[1].creatureData
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creatureSpawnPool.Array.data[0].spawnRate
@@ -1161,8 +1151,7 @@ PrefabInstance:
         type: 3}
       propertyPath: creatureSpawnPool.Array.data[0].creatureData
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creatureSpawnPool.Array.data[1].creatureData
@@ -2275,8 +2264,7 @@ PrefabInstance:
         type: 3}
       propertyPath: creaturePool.Array.data[0]
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[1]
@@ -2342,44 +2330,37 @@ PrefabInstance:
         type: 3}
       propertyPath: creaturePool.Array.data[0].creature
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[1].creature
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[2].creature
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[3].creature
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool.Array.data[4].creature
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool2.Array.data[0].creatureData
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creaturePool2.Array.data[1].creatureData
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creatureSpawnPool.Array.data[0].spawnRate
@@ -2404,8 +2385,7 @@ PrefabInstance:
         type: 3}
       propertyPath: creatureSpawnPool.Array.data[0].creatureData
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 2703285897621558259, guid: 676ee6c23d27dda468f395b481fdef38,
         type: 3}
       propertyPath: creatureSpawnPool.Array.data[1].creatureData
@@ -2468,8 +2448,7 @@ PrefabInstance:
         type: 3}
       propertyPath: creature
       value: 
-      objectReference: {fileID: -1016800204609470107, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 5508639852931746188, guid: d2cb9e71cdb559940b51015722778685,
         type: 3}
       propertyPath: m_Size.y
@@ -2607,8 +2586,7 @@ PrefabInstance:
         type: 3}
       propertyPath: starter
       value: 
-      objectReference: {fileID: 11400000, guid: 8fdd17dfa7f2194418e455e9eaa9f661,
-        type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 8048175895116212901, guid: 64fa1be997a7fa4448b46751c67574d4,
         type: 3}
       propertyPath: m_Name

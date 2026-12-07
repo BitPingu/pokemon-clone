@@ -1,6 +1,11 @@
 
 using UnityEditor;
+using UnityEditorInternal;
 using UnityEngine;
+using static SO_CreatureData_Editor;
+using static UnityEditor.PlayerSettings.SplashScreen;
+
+
 
 [CustomEditor(typeof(SO_CreatureData))]
 [CanEditMultipleObjects]
@@ -14,6 +19,8 @@ public class SO_CreatureData_Editor : Editor
     private SerializedProperty _frontSprite;
     private SerializedProperty _backSprite;
 
+    private SerializedProperty _availableMoves;
+
     private SerializedProperty _baseHealth;
     private SerializedProperty _baseStrength;
     private SerializedProperty _baseSpeed;
@@ -24,8 +31,11 @@ public class SO_CreatureData_Editor : Editor
     private SerializedProperty _maxStrengthMultiplier;
     private SerializedProperty _maxSpeedMultiplier;
     private SerializedProperty _maxDefenseMultiplier;
-                             
-                            
+
+    private SerializedProperty _move;
+    private SerializedProperty _moveUnlockLevel;
+    private SerializedProperty _moveUnlockItem;
+
     //Information Specific to_ individual versions of the creature
     private SerializedProperty _currentLevel;
     private SerializedProperty _currentHealth;
@@ -36,6 +46,8 @@ public class SO_CreatureData_Editor : Editor
     private SerializedProperty _currentEquipIncrease_Strength;
     private SerializedProperty _currentEquipIncrease_Speed;
     private SerializedProperty _currentEquipIncrease_Defense;
+
+    private SerializedProperty _currentMoves;
 
     private SO_CreatureData _creatureDataTarget;
 
@@ -57,10 +69,14 @@ public class SO_CreatureData_Editor : Editor
     //Dropdowns
     private bool elementDropdown = false;
     private bool statusDropdown = false;
+    private bool currentMoveDropdown = false;
 
     //Drag Controls
     private float dragStartX;
     private int dragStartValue;
+
+    //Scroll View Controls
+    private Vector2 scrollPos;
 
     //Colours 
     Color buttonNormalColor = new Color32(88, 88, 88, 255);
@@ -79,6 +95,26 @@ public class SO_CreatureData_Editor : Editor
     private GUIStyle textAreaNoEditStyle;
     private GUIStyle editButtonStyle;
 
+
+    //Reorderable Lists
+    private ReorderableList availableMovesList;
+    private ReorderableList currentMovesList;
+    private int selectedElement_AvailableMoves;
+    private int selectedElement_CurrentMoves;
+    public struct MovesInfoStruct
+    {
+        public int moveSlotIndex;
+        public Rect moveRect;
+
+        public MovesInfoStruct(int _moveSlotIndex, Rect _moveRect)
+        {
+            moveSlotIndex = _moveSlotIndex;
+            moveRect = _moveRect;
+        }
+    };
+
+    private MovesInfoStruct movesInfoStruct;
+
     private void OnEnable()
     {
         _parentCreature = serializedObject.FindProperty("parentCreature");
@@ -88,6 +124,8 @@ public class SO_CreatureData_Editor : Editor
 
         _frontSprite = serializedObject.FindProperty("frontSprite");
         _backSprite = serializedObject.FindProperty("backSprite");
+
+        _availableMoves = serializedObject.FindProperty("availableMoves");
 
         _baseHealth = serializedObject.FindProperty("baseHealth");
         _baseStrength = serializedObject.FindProperty("baseStrength");
@@ -109,13 +147,209 @@ public class SO_CreatureData_Editor : Editor
         _currentEquipIncrease_Speed = serializedObject.FindProperty("currentEquipIncrease_Speed");
         _currentEquipIncrease_Defense = serializedObject.FindProperty("currentEquipIncrease_Defense");
 
+        _currentMoves = serializedObject.FindProperty("currentMoves");
+
         singleLine = EditorGUIUtility.singleLineHeight;
         _creatureDataTarget = (SO_CreatureData)target;
         isParentObject = _parentCreature.objectReferenceValue == null;
         isInEditMode = isParentObject;
         GetElementIconAssetPaths();
         InitializeGradient();
+
+        SetupAvailableMovesList();
+        SetupCurrentMovesList();
     }
+
+    #region Available Moves List Setup
+    private void SetupAvailableMovesList()
+    {
+        availableMovesList = new ReorderableList(serializedObject, _availableMoves, true, true, true, true);
+
+     
+        availableMovesList.drawElementCallback = (Rect rect, int i, bool isActive, bool isFocused) =>
+        {
+            //Set the selected foldout
+            if(availableMovesList.IsSelected(i))
+            {
+                selectedElement_AvailableMoves = i;
+            }
+
+            _move = _availableMoves.GetArrayElementAtIndex(i).FindPropertyRelative("move");
+            _moveUnlockLevel = _availableMoves.GetArrayElementAtIndex(i).FindPropertyRelative("moveUnlockLevel");
+            _moveUnlockItem = _availableMoves.GetArrayElementAtIndex(i).FindPropertyRelative("moveUnlockItem");
+
+            //Display the Move Property
+            Rect moveNumberLabelRect = new Rect(rect.x, rect.y, 25, rect.height);
+            Rect moveLabelRect = new Rect(moveNumberLabelRect.x + moveNumberLabelRect.width + 5, rect.y, 100, rect.height);
+            Rect moveFieldRect = new Rect(moveLabelRect.x + moveLabelRect.width, rect.y, 100, rect.height);
+            SO_Move_Base baseMove = _move.objectReferenceValue as SO_Move_Base;
+            EditorGUI.LabelField(moveNumberLabelRect, $"{i.ToString()}. ");
+            string moveName = baseMove == null ? "None" : baseMove.moveName;
+            EditorGUI.LabelField(moveLabelRect, moveName);
+            EditorGUI.PropertyField(moveFieldRect, _move, GUIContent.none);
+
+            //Display the Level Property
+            Rect moveLevelLabelRect = new Rect(moveFieldRect.x + moveFieldRect.width + 20, rect.y, 20, rect.height);
+            DrawInt(moveLevelLabelRect, _moveUnlockLevel, 100, "lvl. ", 20);
+
+        };
+
+        availableMovesList.elementHeightCallback = (i) =>
+        {
+            return singleLine;
+        };
+
+        availableMovesList.drawHeaderCallback = (Rect rect) =>
+        {
+            EditorGUI.LabelField(rect, "Available Moves for Creature");
+        };
+
+        availableMovesList.onAddCallback = (availableMovesList) =>
+        {
+            AvailableMovesList_Add();
+        };
+
+        availableMovesList.onRemoveCallback = (availableMovesList) =>
+        {
+            AvailableMovesList_Remove();
+        };
+        availableMovesList.onCanRemoveCallback = (availableMovesList) =>
+        {
+            return true;
+        };
+    }
+
+    private void AvailableMovesList_Add()
+    {
+
+        if (_availableMoves.arraySize == 0)
+        {
+            _availableMoves.arraySize++;
+            serializedObject.ApplyModifiedProperties();
+
+            return;
+        }
+
+        SerializedProperty selectedProperty;
+        if (selectedElement_AvailableMoves < 0 || selectedElement_AvailableMoves > _availableMoves.arraySize)
+        {
+            selectedProperty = null;
+        }
+        else
+        {
+            selectedProperty = _availableMoves.GetArrayElementAtIndex(selectedElement_AvailableMoves);
+        }
+
+        int addPlacement = Mathf.Min(selectedElement_AvailableMoves + 1, _availableMoves.arraySize);
+        if (selectedProperty == null) addPlacement = _availableMoves.arraySize - 1;
+        _availableMoves.InsertArrayElementAtIndex(addPlacement);
+
+        if (selectedProperty == null) return;
+
+        //Set the information of the newly created element based on the currently selected element
+        SerializedProperty property = _availableMoves.GetArrayElementAtIndex(addPlacement);
+        property.FindPropertyRelative("move").objectReferenceValue = selectedProperty.FindPropertyRelative("move").objectReferenceValue;
+        property.FindPropertyRelative("moveUnlockLevel").intValue = selectedProperty.FindPropertyRelative("moveUnlockLevel").intValue;
+        property.FindPropertyRelative("moveUnlockItem").objectReferenceValue = selectedProperty.FindPropertyRelative("moveUnlockItem").objectReferenceValue;
+
+        availableMovesList.Select(selectedElement_AvailableMoves + 1);
+
+        EditorUtility.SetDirty(_creatureDataTarget);
+        serializedObject.ApplyModifiedProperties();
+    }
+
+    private void AvailableMovesList_Remove()
+    {
+        if (_availableMoves.arraySize <= 0) return;
+        if (selectedElement_AvailableMoves < 0)
+        {
+            _availableMoves.arraySize--;
+        }
+        else
+        {
+            _availableMoves.DeleteArrayElementAtIndex(selectedElement_AvailableMoves);
+            selectedElement_AvailableMoves = -1;
+        }
+
+        EditorUtility.SetDirty(_creatureDataTarget);
+        serializedObject.ApplyModifiedProperties();
+
+    }
+    #endregion Available Moves List Setup
+
+
+    #region Available Moves List Setup
+    private void SetupCurrentMovesList()
+    {
+        _currentMoves.arraySize = 4;
+        serializedObject.ApplyModifiedProperties();
+        currentMovesList = new ReorderableList(serializedObject, _currentMoves, true, true, false, false);
+        
+
+        currentMovesList.drawElementCallback = (Rect rect, int i, bool isActive, bool isFocused) =>
+        {
+            //Set the selected foldout
+            if (currentMovesList.IsSelected(i))
+            {
+                selectedElement_CurrentMoves = i;
+            }
+            SerializedProperty move = _currentMoves.GetArrayElementAtIndex(i);
+
+            //Display the Move Property
+            Rect moveNumberLabelRect = new Rect(rect.x, rect.y, 10, rect.height);
+            Rect moveLabelRect = new Rect(moveNumberLabelRect.x + moveNumberLabelRect.width + 5, rect.y, 100, rect.height);
+            Rect moveFieldRect = new Rect(moveLabelRect.x + moveLabelRect.width, rect.y, 100, rect.height);
+            SO_Move_Base baseMove = move.objectReferenceValue as SO_Move_Base;
+            EditorGUI.LabelField(moveNumberLabelRect, $"{i.ToString()}. ");
+            string moveName = baseMove == null ? "None" : baseMove.moveName;
+            EditorGUI.LabelField(moveLabelRect, moveName);
+
+            EditorGUI.PropertyField(moveFieldRect, move, GUIContent.none);
+
+
+        };
+
+        currentMovesList.elementHeightCallback = (i) =>
+        {
+            return singleLine;
+        };
+
+        currentMovesList.drawHeaderCallback = (Rect rect) =>
+        {
+            EditorGUI.LabelField(rect, "Current Moves for Creature");
+        };
+
+        currentMovesList.onAddCallback = (currentMovesList) =>
+        {
+            CurrentMovesList_Add();
+        };
+
+        currentMovesList.onRemoveCallback = (currentMovesList) =>
+        {
+            CurrentMovesList_Remove();
+        };
+        currentMovesList.onCanRemoveCallback = (currentMovesList) =>
+        {
+            return false;
+        };
+        currentMovesList.onCanAddCallback = (currentMovesList) =>
+        {
+            return false;
+        };
+    }
+
+    private void CurrentMovesList_Add()
+    {
+
+       
+    }
+
+    private void CurrentMovesList_Remove()
+    {
+       
+
+    }
+    #endregion Available Moves List Setup
 
     private void InitializeGradient()
     {
@@ -252,7 +486,16 @@ public class SO_CreatureData_Editor : Editor
         // ===== CREATURE NAME ===== //
         Rect creatureNameRect = new Rect(thirdRightRect.x, topMargin, thirdRightRect.width, creatureNameStyle.fontSize);
         lastRect = creatureNameRect;
-        EditorGUI.LabelField(creatureNameRect, _creatureName.stringValue, creatureNameStyle);
+        
+        if(isInEditMode)
+        {
+            _creatureName.stringValue = EditorGUI.TextArea(creatureNameRect, _creatureName.stringValue, creatureNameStyle);
+        }
+        else
+        {
+            EditorGUI.LabelField(creatureNameRect, _creatureName.stringValue, creatureNameStyle);
+        }
+            
 
 
 
@@ -376,10 +619,35 @@ public class SO_CreatureData_Editor : Editor
         #endregion Creature Sprite Information
 
 
+        #region Creature Available Moves List
+        if(isParentObject)
+        {
+            headerRect = new Rect(leftMargin, lastRect.y + lastRect.height + headerSpace, Screen.width - leftMargin * 2, headerStyle.fontSize);
+            lastRect = headerRect;
+            EditorGUI.LabelField(headerRect, "Available Moves", headerStyle);
+
+            // ===== CREATURE AVAILABLE MOVES LIST ===== //
+            Rect availableMovesListRect = new Rect(leftMargin, lastRect.y + lastRect.height + 5, Screen.width - leftMargin * 2, (singleLine + 2) * (_availableMoves.arraySize + 2) + singleLine + 2);
+            lastRect = availableMovesListRect;
+            availableMovesList.DoList(availableMovesListRect);
+
+        }
+
+
+        if (isParentObject)
+        {
+            if (GUI.Button(new Rect(leftMargin, lastRect.y + lastRect.height + 10, Screen.width - leftMargin * 2, singleLine), "Update Child Object Info"))
+            {
+                UpdateChildrenBasedOnParentInfo();
+            }
+
+        }
+
+        #endregion Creature Available Moves List
 
 
         #region CHILD CREATURE CONTENTS
-        if(isParentObject == false)
+        if (isParentObject == false)
         {
             // ===== CHILD CREATURE INFORMATION HEADER ===== //
             headerRect = new Rect(leftMargin, lastRect.y + lastRect.height + headerSpace, Screen.width - leftMargin * 2, headerStyle.fontSize);
@@ -391,7 +659,7 @@ public class SO_CreatureData_Editor : Editor
             // ===== CURRENT LEVEL ===== //
             Rect currentLevelRect = new Rect(lastRect.x, lastRect.y + lastRect.height + 5, lastRect.width, singleLine);
             lastRect = currentLevelRect;
-            DrawInt(lastRect, _currentLevel, 100);
+            DrawInt(lastRect, _currentLevel, 100, _currentLevel.displayName, EditorGUIUtility.labelWidth);
 
 
 
@@ -412,6 +680,29 @@ public class SO_CreatureData_Editor : Editor
             lastRect = currentItemRect;
 
             EditorGUI.PropertyField(currentItemRect, _currentItemEquipped);
+
+
+
+            // ===== CURRENT MOVES ===== //
+            Rect currentMovesListRect = new Rect(leftMargin, lastRect.y + lastRect.height + 5, Screen.width - leftMargin * 2, singleLine);
+            lastRect = currentMovesListRect;
+            EditorGUI.LabelField(currentMovesListRect, "Current Moves");
+
+            //Draw the 4 rects with moves in them
+            float gapHorizontal = 20;
+            float gapVertical = 10;
+            float moveWidth = (Screen.width - leftMargin * 2) / 2 - gapHorizontal;
+            Rect move1Rect = new Rect(leftMargin, lastRect.y + lastRect.height + gapVertical, moveWidth, 50);
+            Rect move2Rect = new Rect(move1Rect.x + move1Rect.width + gapHorizontal, move1Rect.y, moveWidth, 50);
+            Rect move3Rect = new Rect(leftMargin, move1Rect.y + move1Rect.height + gapVertical, moveWidth, 50);
+            Rect move4Rect = new Rect(move1Rect.x + move1Rect.width + gapHorizontal, move3Rect.y, moveWidth, 50);
+            lastRect = move4Rect;
+
+            //currentMovesList.DoList(currentMovesListRect);
+            DrawMove(_currentMoves.GetArrayElementAtIndex(0), move1Rect, 0);
+            DrawMove(_currentMoves.GetArrayElementAtIndex(1), move2Rect, 1);
+            DrawMove(_currentMoves.GetArrayElementAtIndex(2), move3Rect, 2);
+            DrawMove(_currentMoves.GetArrayElementAtIndex(3), move4Rect, 3);
 
             #region Child Status Condition
             // ===== STATUS CONDITIONS ===== //
@@ -520,7 +811,11 @@ public class SO_CreatureData_Editor : Editor
             }
         }
 
-
+        if(currentMoveDropdown == true)
+        {
+            DrawMoveList();
+        }
+       
 
         HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
 
@@ -531,11 +826,85 @@ public class SO_CreatureData_Editor : Editor
         {
             elementDropdown = false;
             statusDropdown = false;
+            currentMoveDropdown = false;
+            movesInfoStruct = new MovesInfoStruct(-1, new Rect());
+            availableMovesList.Select(-1);
         }
 
 
         serializedObject.ApplyModifiedProperties();
 
+    }
+
+    private void DrawMove(SerializedProperty _currentMoveProperty, Rect moveRect, int moveIndex)
+    {
+        if(_currentMoveProperty.FindPropertyRelative("move").objectReferenceValue == null && currentMoveDropdown == false)
+        {
+            if(GUI.Button(moveRect, "+"))
+            {
+                movesInfoStruct = new MovesInfoStruct(moveIndex, moveRect);
+                currentMoveDropdown = true;
+            }
+        }
+        else
+        {
+            EditorGUI.DrawRect(moveRect, darkGray);
+
+            //Draw Move Icon to the left
+
+            //Draw Move Name Up
+
+            //Draw Move lvl Unlocked
+        }
+            
+    }
+    private void DrawMoveList()
+    {
+        Rect listRect = movesInfoStruct.moveRect;
+        int moveIndex = movesInfoStruct.moveSlotIndex;
+
+        //Get the available moves list length
+        float scrollBarHeight = Mathf.Min(200, _availableMoves.arraySize * singleLine);
+        Rect scrollBarRect = new Rect(listRect.x, listRect.y, listRect.width, scrollBarHeight);
+        Rect scrollBarBgRect = new Rect(listRect.x, listRect.y, listRect.width, _availableMoves.arraySize * singleLine);
+        Rect scrollViewRect = new Rect(scrollBarRect.x + 10, scrollBarRect.y, listRect.width - 20, _availableMoves.arraySize * singleLine);
+        scrollPos = GUI.BeginScrollView(scrollBarRect, scrollPos, scrollViewRect, false, false);
+
+        //Draw Background
+        EditorGUI.DrawRect(scrollBarBgRect, darkGray);
+
+        //Draw each move from the Available Moves Pool in the Parent Creature
+        for(int i = 0; i < _availableMoves.arraySize; i++)
+        {
+            SerializedProperty moveProperty = _availableMoves.GetArrayElementAtIndex(i).FindPropertyRelative("move");
+
+            //Add move to the list via a button
+            Rect buttonRect = new Rect(scrollViewRect.x, scrollBarRect.y + (i * singleLine), scrollViewRect.width, singleLine);
+
+            if(GUI.Button(buttonRect, ""))
+            {
+                currentMoveDropdown = false;
+                _currentMoves.GetArrayElementAtIndex(moveIndex).FindPropertyRelative("move").objectReferenceValue = moveProperty.objectReferenceValue;
+            }
+
+            //Draw Move Number
+            Rect moveNumRect = new Rect(buttonRect.x + 5, buttonRect.y, 20, singleLine);
+            EditorGUI.LabelField(moveNumRect, $"{i}. ");
+
+            Rect moveNameRect = new Rect(moveNumRect.x + moveNumRect.width + 5, buttonRect.y, 80, singleLine);
+            SO_Move_Base moveDisplayed = moveProperty.objectReferenceValue as SO_Move_Base;
+            if (moveDisplayed != null)
+            {
+                EditorGUI.LabelField(moveNameRect, moveDisplayed.moveName);
+
+                Rect lvlRect = new Rect(moveNameRect.x + moveNameRect.width + 20, buttonRect.y, 100, singleLine);
+                EditorGUI.LabelField(lvlRect, $"lvl. {_availableMoves.GetArrayElementAtIndex(i).FindPropertyRelative("moveUnlockLevel").intValue.ToString()}");
+            }
+
+
+        }
+
+        GUI.EndScrollView();
     }
 
     private void DrawStatBar(SerializedProperty _baseProperty, SerializedProperty _multiplierProperty, string labelName, int maxValue)
@@ -560,7 +929,7 @@ public class SO_CreatureData_Editor : Editor
         }
     }
 
-    private void DrawInt(Rect rect, SerializedProperty property, int maxValue)
+    private void DrawInt(Rect rect, SerializedProperty property, int maxValue, string labelString, float labelWidth)
     {
         rect.width = Screen.width - leftMargin * 2;
         GUIStyle style = new GUIStyle(GUI.skin.textField);
@@ -569,7 +938,7 @@ public class SO_CreatureData_Editor : Editor
         float endOfScreenX = rect.width;
         float buttonSize = 20;
 
-        Rect labelRect = new Rect(rect.x, rect.y, EditorGUIUtility.labelWidth, rect.height);
+        Rect labelRect = new Rect(rect.x, rect.y, labelWidth, rect.height);
         Rect minusButtonRect = new Rect(rect.x + labelRect.width, rect.y, buttonSize, buttonSize);
 
         //To keep the int field from extending if the inspector window is too narrow
@@ -579,7 +948,7 @@ public class SO_CreatureData_Editor : Editor
         Rect plusButtonRect = new Rect(intFieldRect.x + intFieldRect.width, rect.y, 20, 20);
 
         //DRAWING CONTENT ON SCREEN
-        EditorGUI.LabelField(rect, property.displayName);
+        EditorGUI.LabelField(rect, labelString);
 
         property.intValue = EditorGUI.IntField(intFieldRect, property.intValue, style);
 
@@ -677,6 +1046,12 @@ public class SO_CreatureData_Editor : Editor
     private Color GetGradientFromValue(int value, int maxValue)
     {
         return statsGradient.Evaluate(value * 1.00f / maxValue * 1.00f);
+    }
+
+
+    private void UpdateChildrenBasedOnParentInfo()
+    {
+        _creatureDataTarget.UpdateChildrenInfo();
     }
 
     //Update preview with the front sprite image

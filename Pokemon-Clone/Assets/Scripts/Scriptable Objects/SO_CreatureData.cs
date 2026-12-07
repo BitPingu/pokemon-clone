@@ -2,6 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
+
+//declares how to unlock each move
+[System.Serializable]
+public class MoveUnlockClass
+{
+    public SO_Move_Base move;
+    public int moveUnlockLevel;
+    public SO_Item_Move moveUnlockItem;
+}
+
 
 [CreateAssetMenu(fileName = "Creature Data", menuName = "Scriptable Objects/Creature Data")]
 public class SO_CreatureData : ScriptableObject
@@ -19,7 +30,7 @@ public class SO_CreatureData : ScriptableObject
     //public Ability ability;
     [SerializeField] public Sprite frontSprite;
     [SerializeField] public Sprite backSprite;
-    //public List<Moves> availableMoves;
+    [SerializeField] public List<MoveUnlockClass> availableMoves = new List<MoveUnlockClass>();
 
     //[Header("Creature Stats")]
     [Range(0f,100f)]
@@ -47,7 +58,7 @@ public class SO_CreatureData : ScriptableObject
     [SerializeField] public int currentHealth;
     [SerializeField] public SO_Item_Equip currentItemEquipped = null;
     [SerializeField] public List<EStatusCondition> currentStatusConditions;
-    //public List<Moves> currentMoves;
+    [SerializeField] public List<MoveUnlockClass> currentMoves = new List<MoveUnlockClass>(4);
 
     [SerializeField] public int currentEquipIncrease_Health;
     [SerializeField] public int currentEquipIncrease_Strength;
@@ -176,7 +187,7 @@ public class SO_CreatureData : ScriptableObject
             string assetPath = AssetDatabase.GetAssetPath(this);
 
             AssetDatabase.AddObjectToAsset(childCreature, assetPath);
-
+            AssetDatabase.SetMainObject(this, assetPath);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
         }
@@ -186,6 +197,21 @@ public class SO_CreatureData : ScriptableObject
         return childCreature;
     }
 
+
+    //Called when user presses button to update child info in editor
+    public void UpdateChildrenInfo()
+    {
+        Object[] childObjects = AssetDatabase.LoadAllAssetsAtPath(GetFilePath());
+
+
+        for (int i = 0; i < childObjects.Length; i++)
+        {
+            if (i == childObjects.Length - 1) continue; //The parent object is always last in length
+        
+            SO_CreatureData data = childObjects[i] as SO_CreatureData;
+            data.FillInfoBasedOnParentCreature(this, data);
+        }
+    }
     private void FillInfoBasedOnParentCreature(SO_CreatureData _parentCreature, SO_CreatureData _childCreature)
     {
         _childCreature.parentCreature = _parentCreature;
@@ -201,10 +227,8 @@ public class SO_CreatureData : ScriptableObject
         _childCreature.baseSpeed = _parentCreature.baseSpeed;
         _childCreature.baseDefense = _parentCreature.baseDefense;
 
-        _childCreature.maxHealthMultiplier = _parentCreature.maxHealthMultiplier;
-        _childCreature.maxStrengthMultiplier = _parentCreature.maxStrengthMultiplier;
-        _childCreature.maxSpeedMultiplier = _parentCreature.maxSpeedMultiplier;
-        _childCreature.maxDefenseMultiplier = _parentCreature.maxDefenseMultiplier;
+        _childCreature.availableMoves = _parentCreature.availableMoves;
+
     }
 
     [ContextMenu("Delete")]
@@ -220,6 +244,20 @@ public class SO_CreatureData : ScriptableObject
     {
         //Set the current health to the max of the level on initializing the Scriptable Object
         currentHealth = GetMaxHealth();
+
+        if (availableMoves == null)
+        {
+            Debug.Log("Updating Available Moves");
+            availableMoves = new List<MoveUnlockClass>();
+        }
+        if(currentMoves.Count != 4)
+        {
+            currentMoves.Clear();
+            for(int i = 0; i < 4; i++)
+            {
+                currentMoves.Add(null);
+            }
+        }
     }
 
 }
