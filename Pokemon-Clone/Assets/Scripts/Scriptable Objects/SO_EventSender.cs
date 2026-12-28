@@ -90,6 +90,15 @@ public class SO_EventSender : ScriptableObject
     }
 
     #endregion
+
+    #region UI Events
+    [System.NonSerialized]
+    public OnUpdateBattleTextEvent onUpdateBattleTextEvent = new OnUpdateBattleTextEvent();
+    public void OnUpdateBattleTextEventSend(string newText, float timeOnScreen = 1.5f)
+    {
+        onUpdateBattleTextEvent.Invoke(newText, timeOnScreen);
+    }
+    #endregion UI Events
 }
 
 
@@ -99,3 +108,4 @@ public class OnItemPickedUpEvent : UnityEvent<string, string, EItemType, Sprite>
 public class OnAddItemToInventoryEvent : UnityEvent<SO_Item_Base> { }
 public class OnRemoveItemFromInventoryEvent : UnityEvent<SO_Item_Base> { }
 public class OnSceneLoadedEvent : UnityEvent<Scene> { }
+public class OnUpdateBattleTextEvent : UnityEvent<string, float> { }

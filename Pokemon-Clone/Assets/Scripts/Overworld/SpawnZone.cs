@@ -40,13 +40,30 @@ public class SpawnZone : MonoBehaviour
     //Gets a random creature from the pool and randomizes level, moves, etc. from attributes
     public SO_CreatureData GetRandomCreature()
     {
-        //Get random creature from list
-        int random = RNGVariant();
+        bool foundCreature = false;
+        SO_CreatureData newCreature = null;
+        int randomNumberToSpawn = -1;
+        int failSafe = 0;
 
-        //Create new Child Creature from selection
-        SO_CreatureData newCreature = creatureSpawnPool[random].creatureData.CreateChildCreature();
+        while(foundCreature == false)
+        {
+            //Get random creature from list
+            randomNumberToSpawn = RNGVariant();
+
+            //Create new Child Creature from selection
+            foundCreature = creatureSpawnPool[randomNumberToSpawn].creatureData != null;
+
+            failSafe++;
+
+            if (failSafe >= 10)
+            {
+                Debug.LogWarning($"{gameObject.name} failed to spawn Creature. Check Creature List to ensure it's valid. Returning null creature", this);
+                return null;
+            }
+        }
 
         //Now we can edit the properties of the child creature
+        newCreature = creatureSpawnPool[randomNumberToSpawn].creatureData.CreateChildCreature();
         newCreature.SetLevel_Random((int)levelRange.x, (int)levelRange.y);
 
         //Set random moves

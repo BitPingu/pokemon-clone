@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 [System.Serializable]
@@ -40,15 +41,21 @@ public class CreatureInstance
         // prevent negative
         int damageTaken = Mathf.Min(damageAmount, CurrentHealth);
 
-        Debug.Log(Name + " took " + damageTaken + " damage");
+        UpdateUI($"{Name} took {damageTaken} damage");
+
 
         // take damage
         CurrentHealth -= damageTaken;
 
         if (CurrentHealth <= 0)
         {
-            Debug.Log(Name + " fainted!");
+            UpdateUI($"{Name} fainted!");
             // state automatically ends
         }
+    }
+
+    private void UpdateUI(string newText, float timeOnScreen = 1.5f)
+    {
+        GameManager.Instance.EventSender.OnUpdateBattleTextEventSend(newText, timeOnScreen);
     }
 }

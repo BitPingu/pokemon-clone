@@ -22,6 +22,9 @@ MonoBehaviour:
   - move: {fileID: 11400000, guid: 3f32a6c6c6b117f4da2f3fe3e0d12cd7, type: 2}
     moveUnlockLevel: 1
     moveUnlockItem: {fileID: 0}
+  - move: {fileID: 11400000, guid: 4b1257afb6d00504793728aa6dcf54ee, type: 2}
+    moveUnlockLevel: 1
+    moveUnlockItem: {fileID: 0}
   - move: {fileID: 11400000, guid: b80bea3c608f4df4b81116101a5b24a0, type: 2}
     moveUnlockLevel: 1
     moveUnlockItem: {fileID: 0}
@@ -93,10 +96,11 @@ MonoBehaviour:
   maxStrengthMultiplier: 1
   maxSpeedMultiplier: 1
   maxDefenseMultiplier: 1
-  currentLevel: 1
-  currentHealth: 76
-  currentItemEquipped: {fileID: 0}
-  currentStatusConditions: 0100000000000000
+  currentLevel: 50
+  currentHealth: 1216
+  currentItemEquipped: {fileID: 11400000, guid: abb37350d5a1bc84582197ce3cdc4545,
+    type: 2}
+  currentStatusConditions: 020000000300000004000000
   currentMoves:
   - move: {fileID: 11400000, guid: 3f32a6c6c6b117f4da2f3fe3e0d12cd7, type: 2}
     moveUnlockLevel: 0
@@ -104,7 +108,7 @@ MonoBehaviour:
   - move: {fileID: 11400000, guid: b80bea3c608f4df4b81116101a5b24a0, type: 2}
     moveUnlockLevel: 0
     moveUnlockItem: {fileID: 0}
-  - move: {fileID: 0}
+  - move: {fileID: 11400000, guid: 4b1257afb6d00504793728aa6dcf54ee, type: 2}
     moveUnlockLevel: 0
     moveUnlockItem: {fileID: 0}
   - move: {fileID: 0}
@@ -151,7 +155,7 @@ MonoBehaviour:
   maxSpeedMultiplier: 1
   maxDefenseMultiplier: 1
   currentLevel: 1
-  currentHealth: 71
+  currentHealth: 76
   currentItemEquipped: {fileID: 0}
   currentStatusConditions: 
   currentMoves:

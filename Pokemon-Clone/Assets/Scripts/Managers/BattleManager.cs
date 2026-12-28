@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,11 +8,14 @@ public class BattleManager : MonoBehaviour
 
     private PlayerBase p;
     private CreatureBase player, enemy;
+    private Battle_UI battleUI;
 
     // player input
     private PlayerInputHandler inputManager;
     private bool _prompt;
     private int _switchIndex=1;
+
+    private bool endBattle = false;
 
     private void Awake()
     {
@@ -32,6 +36,9 @@ public class BattleManager : MonoBehaviour
         // get the player
         p = GameObject.FindWithTag("Player").GetComponent<PlayerBase>();
 
+        //Get the battleUI
+        battleUI = FindObjectOfType<Battle_UI>(); 
+
         // player input
         inputManager = p.GetComponentInChildren<PlayerInputHandler>();
 
@@ -48,8 +55,9 @@ public class BattleManager : MonoBehaviour
         player.IsBattling = true;
         enemy.IsBattling = true;
 
-        Debug.Log("A wild " + enemy.Creature.Name + " appeared!");
-        Debug.Log("Go " + player.Creature.Name + "!");
+        UpdateUI($"A wild {enemy.Creature.Name} appeared!");
+        UpdateUI($"Go {player.Creature.Name}!");
+
 
         Debug.Log(player.Creature.Name + ": " + player.Creature.CurrentHealth + "/" + player.Creature.MaxHealth
             + " | " + enemy.Creature.Name + ": " + enemy.Creature.CurrentHealth + "/" + enemy.Creature.MaxHealth);
@@ -61,6 +69,18 @@ public class BattleManager : MonoBehaviour
     // battle ends (player or enemy faints, or run)
     public void End()
     {
+        if (endBattle == true) return;
+
+        endBattle = true;
+        StartCoroutine(EndCoroutine());
+    }
+
+    //Start the coroutine to end the battle. Made this into a coroutine so that we can do things like wait for certain actions
+    //To complete before ending the battle.
+    private IEnumerator EndCoroutine()
+    {
+        yield return WaitForUIQueueCompletion();
+
         // Move this enemy to the scene to destroy it
         // (Currently enemies are always active in the overworld)
         SceneManager.MoveGameObjectToScene(enemy.gameObject, SceneManager.GetActiveScene());
@@ -72,6 +92,12 @@ public class BattleManager : MonoBehaviour
         GameManager.Instance.EventSender.ExitBattleEventSend();
     }
 
+    private IEnumerator WaitForUIQueueCompletion()
+    {
+        yield return new WaitUntil(() => battleUI.GetUIQueueCount() == 0);
+
+
+    }
     // pass the turn to the opponent
     public void PassTurn(CreatureBase passer)
     {
@@ -95,11 +121,14 @@ public class BattleManager : MonoBehaviour
     // player's turn
     public void PlayerTurn(CreatureBase attacker)
     {
+        if (endBattle == true) return;
+
         // battle prompt
         if (!_prompt)
         {
-            Debug.Log("What will " + attacker.Creature.Name + " do?");
-            Debug.Log("F: Fight | P: Switch | C: Catch | R: Run");
+            UpdateUI($"What will {attacker.Creature.Name} do? \n" +
+                $"F: Fight | P: Switch | C: Catch | R: Run", -1);
+        
             _prompt = true;
         }
 
@@ -122,7 +151,7 @@ public class BattleManager : MonoBehaviour
                 player.Creature = creature;
                 player.IsBattling = true;
 
-                Debug.Log("Go " + player.Creature.Name + "!");
+                UpdateUI($"Go {player.Creature.Name}!");
 
                 Debug.Log(player.Creature.Name + ": " + player.Creature.CurrentHealth + "/" + player.Creature.MaxHealth
                     + " | " + enemy.Creature.Name + ": " + enemy.Creature.CurrentHealth + "/" + enemy.Creature.MaxHealth);
@@ -141,9 +170,8 @@ public class BattleManager : MonoBehaviour
 
         if (inputManager.PressedCatchThisFrame())
         {
-            Debug.Log("Player used a Pokeball!");
-            Debug.Log("*wobble*");
-            Debug.Log("*wobble*");
+            UpdateUI($"Player used a Pokeball! \n *wobble* \n *wobble*");
+
             // Catch
             if (Random.Range(0, 2) == 0)
             {
@@ -152,7 +180,7 @@ public class BattleManager : MonoBehaviour
             }
             else
             {
-                Debug.Log("Aww! It appeared to be caught!");
+                UpdateUI($"Aww! It appeared to be caught!");
 
                 // Pass turn
                 PassTurn(attacker);
@@ -165,14 +193,14 @@ public class BattleManager : MonoBehaviour
             // Run
             if (Random.Range(0, 2) == 0)
             {
-                Debug.Log("Got away safely!");
+                UpdateUI($"Got away safely!");
 
                 // End Battle
                 End();
             }
             else
             {
-                Debug.Log("Couldn't get away!");
+                UpdateUI($"Couldn't get away!");
 
                 // Pass turn
                 PassTurn(attacker);
@@ -184,6 +212,8 @@ public class BattleManager : MonoBehaviour
     // attack the opponent
     public void Attack(CreatureBase attacker)
     {
+        if (endBattle == true) return;
+
         CreatureBase receiver = null;
 
         if (attacker.gameObject.CompareTag("CaughtPokemon"))
@@ -195,7 +225,8 @@ public class BattleManager : MonoBehaviour
             receiver = player;
         }
 
-        Debug.Log(attacker.Creature.Name + " attacks!");
+        UpdateUI($"{attacker.Creature.Name} attacks");
+
 
         // Deal damage based on strength (atk) stat
         int amount = attacker.Creature.Strength;
@@ -219,15 +250,18 @@ public class BattleManager : MonoBehaviour
             else if (attacker.CompareTag("WildPokemon"))
             {
                 // Game over
+                UpdateUI($"Game Over");
                 Debug.Log("game over");
 
-                #if UNITY_EDITOR
-                    // Exits Play Mode in the Unity Editor
-                    UnityEditor.EditorApplication.isPlaying = false;
-                #else
-                    // Closes the built application
-                    Application.Quit();
-                #endif
+                // End Battle
+                End();
+                //#if UNITY_EDITOR
+                //// Exits Play Mode in the Unity Editor
+                //UnityEditor.EditorApplication.isPlaying = false;
+                //#else
+                //    // Closes the built application
+                //    Application.Quit();
+                //#endif
             }
         }
     }
@@ -235,6 +269,7 @@ public class BattleManager : MonoBehaviour
     // catch the opponent
     public void Caught()
     {
+        UpdateUI($"Gotcha! {enemy.Creature.Name} was caught!");
         Debug.Log("Gotcha! " + enemy.Creature.Name + " was caught!");
 
         // Add to party
@@ -242,5 +277,10 @@ public class BattleManager : MonoBehaviour
 
         // End Battle
         End();
+    }
+
+    private void UpdateUI(string newText, float timeOnScreen = 1.5f)
+    {
+        GameManager.Instance.EventSender.OnUpdateBattleTextEventSend(newText, timeOnScreen);
     }
 }
