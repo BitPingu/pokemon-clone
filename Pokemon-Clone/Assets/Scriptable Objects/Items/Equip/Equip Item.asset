@@ -16,5 +16,5 @@ MonoBehaviour:
   itemDescription: Cool eqipment item that is awesome and epic
   itemType: 1
   itemSprite: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-  itemEquipEffect: 3
+  itemEquipEffect: 1
   equipIncrease: 33

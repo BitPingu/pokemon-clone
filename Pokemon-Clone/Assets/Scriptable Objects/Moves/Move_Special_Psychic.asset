@@ -18,4 +18,4 @@ MonoBehaviour:
   moveElementType: 16
   pp: 15
   moveTypeTexture: {fileID: 2800000, guid: f76951b58d6bb5142af1ecca967a8213, type: 3}
-  power: 50
+  power: 40

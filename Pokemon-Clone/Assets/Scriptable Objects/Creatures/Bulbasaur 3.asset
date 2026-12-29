@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parentCreature: {fileID: 11400000}
   creatureName: Bulbasaur
-  creatureDescription: Creature Descriptiontesttest
+  creatureDescription: "Bulbasaur can be seen napping in bright sunlight. There is
+    a seed on its back. By soaking up the sun\u2019s rays, the seed grows progressively
+    larger."
   elementalType: 0300000005000000
   frontSprite: {fileID: 21300000, guid: 5bd02f5f10c4e5d42b5926beeaa20848, type: 3}
   backSprite: {fileID: 0}
@@ -23,6 +25,9 @@ MonoBehaviour:
     moveUnlockLevel: 1
     moveUnlockItem: {fileID: 0}
   - move: {fileID: 11400000, guid: 4e2d6641f91440947a8e7d504b47f69f, type: 2}
+    moveUnlockLevel: 2
+    moveUnlockItem: {fileID: 11400000, guid: 00294d5553b6f8548b2c7375ac7b0686, type: 2}
+  - move: {fileID: 11400000, guid: a76a1e7553c24604e93637c817dc5a66, type: 2}
     moveUnlockLevel: 2
     moveUnlockItem: {fileID: 0}
   - move: {fileID: 11400000, guid: b277a71073a68994997f77f548086324, type: 2}
@@ -34,30 +39,34 @@ MonoBehaviour:
   - move: {fileID: 11400000, guid: 3f32a6c6c6b117f4da2f3fe3e0d12cd7, type: 2}
     moveUnlockLevel: 22
     moveUnlockItem: {fileID: 0}
-  baseHealth: 57
-  baseStrength: 34
-  baseSpeed: 24
-  baseDefense: 50
+  - move: {fileID: 11400000, guid: ef3cae322cd15a547b7e32138efd7dcb, type: 2}
+    moveUnlockLevel: 22
+    moveUnlockItem: {fileID: 0}
+  baseHealth: 61
+  baseStrength: 35
+  baseSpeed: 34
+  baseDefense: 46
   maxHealthMultiplier: 1
   maxStrengthMultiplier: 1
   maxSpeedMultiplier: 1
   maxDefenseMultiplier: 1
-  currentLevel: 14
-  currentHealth: 228
-  currentItemEquipped: {fileID: 0}
+  currentLevel: 16
+  currentHealth: 305
+  currentItemEquipped: {fileID: 11400000, guid: abb37350d5a1bc84582197ce3cdc4545,
+    type: 2}
   currentStatusConditions: 01000000
   currentMoves:
-  - move: {fileID: 11400000, guid: b277a71073a68994997f77f548086324, type: 2}
-    moveUnlockLevel: 8
+  - move: {fileID: 11400000, guid: ef3cae322cd15a547b7e32138efd7dcb, type: 2}
+    moveUnlockLevel: 22
     moveUnlockItem: {fileID: 0}
-  - move: {fileID: 11400000, guid: 4e2d6641f91440947a8e7d504b47f69f, type: 2}
-    moveUnlockLevel: 2
-    moveUnlockItem: {fileID: 0}
-  - move: {fileID: 11400000, guid: a494e921adf7bbe4580e15c2f2f90393, type: 2}
-    moveUnlockLevel: 1
+  - move: {fileID: 11400000, guid: 3f32a6c6c6b117f4da2f3fe3e0d12cd7, type: 2}
+    moveUnlockLevel: 22
     moveUnlockItem: {fileID: 0}
   - move: {fileID: 11400000, guid: e9f55fcd86cd3a644b94340c32c96f78, type: 2}
     moveUnlockLevel: 9
+    moveUnlockItem: {fileID: 0}
+  - move: {fileID: 11400000, guid: b277a71073a68994997f77f548086324, type: 2}
+    moveUnlockLevel: 8
     moveUnlockItem: {fileID: 0}
   currentEquipIncrease_Health: 0
   currentEquipIncrease_Strength: 0
@@ -77,7 +86,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parentCreature: {fileID: 0}
   creatureName: Bulbasaur
-  creatureDescription: Creature Descriptiontesttest
+  creatureDescription: "Bulbasaur can be seen napping in bright sunlight. There is
+    a seed on its back. By soaking up the sun\u2019s rays, the seed grows progressively
+    larger."
   elementalType: 0300000005000000
   frontSprite: {fileID: 21300000, guid: 5bd02f5f10c4e5d42b5926beeaa20848, type: 3}
   backSprite: {fileID: 0}
@@ -86,6 +97,9 @@ MonoBehaviour:
     moveUnlockLevel: 1
     moveUnlockItem: {fileID: 0}
   - move: {fileID: 11400000, guid: 4e2d6641f91440947a8e7d504b47f69f, type: 2}
+    moveUnlockLevel: 2
+    moveUnlockItem: {fileID: 11400000, guid: 00294d5553b6f8548b2c7375ac7b0686, type: 2}
+  - move: {fileID: 11400000, guid: a76a1e7553c24604e93637c817dc5a66, type: 2}
     moveUnlockLevel: 2
     moveUnlockItem: {fileID: 0}
   - move: {fileID: 11400000, guid: b277a71073a68994997f77f548086324, type: 2}
@@ -97,16 +111,19 @@ MonoBehaviour:
   - move: {fileID: 11400000, guid: 3f32a6c6c6b117f4da2f3fe3e0d12cd7, type: 2}
     moveUnlockLevel: 22
     moveUnlockItem: {fileID: 0}
-  baseHealth: 57
-  baseStrength: 34
-  baseSpeed: 24
-  baseDefense: 50
+  - move: {fileID: 11400000, guid: ef3cae322cd15a547b7e32138efd7dcb, type: 2}
+    moveUnlockLevel: 22
+    moveUnlockItem: {fileID: 0}
+  baseHealth: 61
+  baseStrength: 35
+  baseSpeed: 34
+  baseDefense: 46
   maxHealthMultiplier: 1
   maxStrengthMultiplier: 1
   maxSpeedMultiplier: 1
   maxDefenseMultiplier: 1
   currentLevel: 1
-  currentHealth: 76
+  currentHealth: 57
   currentItemEquipped: {fileID: 0}
   currentStatusConditions: 
   currentMoves:
@@ -169,7 +186,7 @@ MonoBehaviour:
   maxSpeedMultiplier: 1
   maxDefenseMultiplier: 1
   currentLevel: 18
-  currentHealth: 106
+  currentHealth: 342
   currentItemEquipped: {fileID: 11400000, guid: abb37350d5a1bc84582197ce3cdc4545,
     type: 2}
   currentStatusConditions: 

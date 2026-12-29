@@ -10,13 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9e1a0318f663d6c419b536fc94c89551, type: 3}
-  m_Name: Item_Move_Tackle Disc
+  m_Name: Item_Move_Razor Leaf Disc
   m_EditorClassIdentifier: 
-  itemName: Tackle Disc
-  itemDescription: It's the tackle
+  itemName: Razor Leaf Disc
+  itemDescription: 'Shoots many leaves
+
+'
   itemType: 3
   itemSprite: {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
-  move: {fileID: 11400000, guid: a494e921adf7bbe4580e15c2f2f90393, type: 2}
+  move: {fileID: 11400000, guid: e9f55fcd86cd3a644b94340c32c96f78, type: 2}
   creaturesAbleToLearnMove:
   - {fileID: 11400000, guid: 495f5111952264ebbbdd4cafd035ef31, type: 2}
   - {fileID: 11400000, guid: 495f5111952264ebbbdd4cafd035ef31, type: 2}

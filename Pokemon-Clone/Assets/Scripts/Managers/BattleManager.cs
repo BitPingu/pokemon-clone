@@ -95,9 +95,8 @@ public class BattleManager : MonoBehaviour
     private IEnumerator WaitForUIQueueCompletion()
     {
         yield return new WaitUntil(() => battleUI.GetUIQueueCount() == 0);
-
-
     }
+
     // pass the turn to the opponent
     public void PassTurn(CreatureBase passer)
     {
