@@ -6,4 +6,14 @@ using UnityEngine;
 public class SO_Move_Status : SO_Move_Base
 {
     // status conditions, stats affected, etc.
+
+    protected override void Awake()
+    {
+        base.Awake();
+        moveType = EMoveType.Status;
+
+        #if UNITY_EDITOR
+        moveTypeTexture = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Sprites/Icons/Move Type/MoveType_Status.png");
+        #endif
+    }
 }

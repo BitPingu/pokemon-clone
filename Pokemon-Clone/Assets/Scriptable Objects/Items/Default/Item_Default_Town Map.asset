@@ -9,14 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ebdbb6b4c0cb5549aa75a8771f857b6, type: 3}
-  m_Name: Consumable Item
+  m_Script: {fileID: 11500000, guid: e8e145ec5c2fbac4cace2d2055175ff0, type: 3}
+  m_Name: Item_Default_Town Map
   m_EditorClassIdentifier: 
-  itemName: Potion
-  itemDescription: 'Heals 20 HP
+  itemName: Town Map
+  itemDescription: 'It''s just a regular potion
+
 
 '
-  itemType: 2
-  itemSprite: {fileID: 0}
-  consumeEffect: 1
-  healHPAmount: 20
+  itemType: 0
+  itemSprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}

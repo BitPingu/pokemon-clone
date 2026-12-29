@@ -132,6 +132,8 @@ public class BattleManager : MonoBehaviour
             _prompt = true;
         }
 
+        if (IsWaitingForUI()) return;
+
         if (inputManager.PressedFightThisFrame())
         {
             // Fight
@@ -213,6 +215,7 @@ public class BattleManager : MonoBehaviour
     public void Attack(CreatureBase attacker)
     {
         if (endBattle == true) return;
+        if (IsWaitingForUI()) return;
 
         CreatureBase receiver = null;
 
@@ -282,5 +285,12 @@ public class BattleManager : MonoBehaviour
     private void UpdateUI(string newText, float timeOnScreen = 1.5f)
     {
         GameManager.Instance.EventSender.OnUpdateBattleTextEventSend(newText, timeOnScreen);
+    }
+
+    //Checks to see if the UI text is done updating before moving on with the turn.
+    //Player should only be able to act if given permission to
+    private bool IsWaitingForUI()
+    {
+        return battleUI.GetUIQueueCount() > 0 && battleUI.GetUIQueue()[0].timeOnScreen != -1;
     }
 }

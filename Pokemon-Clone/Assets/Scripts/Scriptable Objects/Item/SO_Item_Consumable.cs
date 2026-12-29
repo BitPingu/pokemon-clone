@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Item_Consumable", menuName = "Scriptable Objects/Items/Consumable")]
 public class SO_Item_Consumable : SO_Item_Base
 {
-    [Header("Consumable Properties")]
+    
     [SerializeField] private EItemConsumableEffect consumeEffect;
 
     [Tooltip("The amount of HP to heal if it's chosen as the consume Effect. \n -1 for MAX HP")]

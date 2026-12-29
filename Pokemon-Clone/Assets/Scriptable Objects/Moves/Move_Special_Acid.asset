@@ -9,12 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8e145ec5c2fbac4cace2d2055175ff0, type: 3}
-  m_Name: Default Item
+  m_Script: {fileID: 11500000, guid: 2e456e9a597c041f7b93240a68122b50, type: 3}
+  m_Name: Move_Special_Acid
   m_EditorClassIdentifier: 
-  itemName: Default Item
-  itemDescription: 'It''s nothing
+  moveName: Acid
+  moveDescription: 'Poison sludge
 
 '
-  itemType: 0
-  itemSprite: {fileID: 0}
+  moveType: 1
+  moveElementType: 5
+  pp: 10
+  moveTypeTexture: {fileID: 2800000, guid: f76951b58d6bb5142af1ecca967a8213, type: 3}
+  power: 30

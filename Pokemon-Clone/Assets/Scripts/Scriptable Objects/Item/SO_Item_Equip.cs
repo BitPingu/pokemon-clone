@@ -3,7 +3,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Item_Equip", menuName = "Scriptable Objects/Items/Equip")]
 public class SO_Item_Equip : SO_Item_Base
 {
-    [Header("Equip Properties")]
     [SerializeField] private EItemEquipEffect itemEquipEffect;
     [SerializeField] private int equipIncrease;
 

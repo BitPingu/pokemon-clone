@@ -5,9 +5,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Item_Move", menuName = "Scriptable Objects/Items/Move")]
 public class SO_Item_Move : SO_Item_Base
 {
-    [Header("Move Item Properties")]
+    [SerializeField] private SO_Move_Base move;
     [SerializeField] private List<SO_CreatureData> creaturesAbleToLearnMove;
-
+    
     protected override void Awake()
     {
         base.Awake();

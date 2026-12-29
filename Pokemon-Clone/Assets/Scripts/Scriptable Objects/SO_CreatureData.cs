@@ -206,9 +206,10 @@ public class SO_CreatureData : ScriptableObject
 
         for (int i = 0; i < childObjects.Length; i++)
         {
-            if (i == childObjects.Length - 1) continue; //The parent object is always last in length
-        
             SO_CreatureData data = childObjects[i] as SO_CreatureData;
+
+            if (data.parentCreature == null) continue; //if it's the parent creature then don't update it's information. Only for children
+
             data.FillInfoBasedOnParentCreature(this, data);
         }
     }

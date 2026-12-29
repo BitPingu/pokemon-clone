@@ -5,12 +5,16 @@ using UnityEngine;
 
 public class SO_Move_Base : ScriptableObject
 {
-    public string moveName;
-    [TextArea] public string moveDescription;
-    public EMoveType moveType;
+    [SerializeField] public string moveName;
+    [TextArea][SerializeField] public string moveDescription;
+    [SerializeField] public EMoveType moveType;
+    [SerializeField] public EElementalType moveElementType;
 
     [Tooltip("The amount times this move can be used")]
-    [SerializeField] private int pp; 
+    [SerializeField] public int pp;
+
+    //This will automatically be set in the custom inspector. No need to manually assign it
+    [SerializeField] public Texture2D moveTypeTexture;
 
     protected virtual void Awake()
     {
